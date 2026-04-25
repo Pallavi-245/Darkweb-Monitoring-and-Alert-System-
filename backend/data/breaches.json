@@ -1,0 +1,38 @@
+[
+  {
+    "url": "phishing-bank-login.xyz",
+    "risk": "HIGH",
+    "source": "tor_forum_alpha",
+    "sourceType": "TOR",
+    "type": "phishing",
+    "confidence": 0.92,
+    "date": "2026-04-20"
+  },
+  {
+    "url": "fake-payment-portal.ru",
+    "risk": "CRITICAL",
+    "source": "tor_market_beta",
+    "sourceType": "TOR",
+    "type": "financial fraud",
+    "confidence": 0.96,
+    "date": "2026-04-22"
+  },
+  {
+    "url": "free-crypto-giveaway.io",
+    "risk": "HIGH",
+    "source": "open_web_crawler",
+    "sourceType": "OPEN_WEB",
+    "type": "scam",
+    "confidence": 0.88,
+    "date": "2026-04-23"
+  },
+  {
+    "url": "secure-login-update.com.ng",
+    "risk": "MEDIUM",
+    "source": "tor_intel_feed",
+    "sourceType": "TOR",
+    "type": "phishing",
+    "confidence": 0.75,
+    "date": "2026-04-24"
+  }
+]

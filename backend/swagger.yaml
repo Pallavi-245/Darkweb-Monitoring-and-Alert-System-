@@ -1,0 +1,78 @@
+openapi: 3.0.0
+info:
+  title: DarkShield API
+  description: API for DarkShield Secure Search Engine and Threat Intelligence Platform
+  version: 1.0.0
+servers:
+  - url: http://localhost:5000/api
+    description: Local development server
+paths:
+  /search:
+    post:
+      summary: Perform a secure search query
+      description: Generates mock search results and analyzes each URL against the threat database and heuristic rules.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                query:
+                  type: string
+                  example: "bank login"
+      responses:
+        '200':
+          description: Search results with assigned risk levels
+  /check-url:
+    post:
+      summary: Check a URL against Threat Database
+      description: Evaluates a URL to determine if it is SAFE or BLOCKED based on Tor threat intel and rules.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                url:
+                  type: string
+                  example: "http://phishing-bank-login.xyz"
+                user:
+                  type: string
+                  example: "admin@company.com"
+      responses:
+        '200':
+          description: URL evaluation result
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    example: "BLOCKED"
+                  risk:
+                    type: string
+                    example: "HIGH"
+                  source:
+                    type: string
+                    example: "tor_forum_alpha"
+  /alerts:
+    get:
+      summary: Get recent blocked URL alerts
+      responses:
+        '200':
+          description: List of alerts
+  /stats:
+    get:
+      summary: Get system telemetry and statistics
+      responses:
+        '200':
+          description: System stats
+  /threat-feed:
+    get:
+      summary: Get the live Tor threat intelligence feed
+      responses:
+        '200':
+          description: List of threats
